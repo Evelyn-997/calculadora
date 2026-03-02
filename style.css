@@ -1,0 +1,326 @@
+/* styles.css */
+:root {
+    --primary-color: #124f7d;
+    --secondary-color: #124f7d;
+    --thrid-color: #f3975a;
+    --success-color: #2bff00;
+    --warning-color: #f72585;
+    --light-bg: #f8f9fa;
+    --dark-text: #212529;
+    --border-radius: 16px;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #124f7d 0%, #4e2d70 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    overflow: hidden;
+
+}
+
+/* Header Styles */
+.header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: start;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.logo-img {
+    width: 160px;
+    height: 70px;
+    border-radius: 12px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Grid de Evaluación */
+.evaluation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    margin-left: 30px;
+}
+
+.category-card {
+    background: var(--light-bg);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--box-shadow);
+}
+
+.category-title {
+    font-size: 1.3rem;
+    color: var(--dark-text);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+.skill-item {
+    margin-bottom: 20px;
+}
+
+.skill-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.skill-value {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+
+/* Slider personalizado */
+.skill-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 4px;
+    background: #e0e0e0;
+    outline: none;
+}
+
+.skill-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(67, 97, 238, 0.3);
+    transition: transform 0.2s;
+}
+
+.skill-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Panel de Resultados */
+.results-panel {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 40px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.results-panel h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--dark-text);
+}
+
+.chart-wrap{
+  background: #fff;
+  border: 1px solid rgba(0,0,0,.08);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+}
+
+#resultsChart{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#skillsChart{
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.averages-container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.average-card {
+    text-align: center;
+    padding: 20px 40px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.average-card.personal {
+    border-bottom: 4px solid var(--primary-color);
+}
+
+.average-card.reference {
+    border-bottom: 4px solid var(--warning-color);
+}
+
+.average-card .label {
+    display: block;
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.average-card .value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark-text);
+}
+.average-card .level {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #000000;
+    margin-top: 18px;
+}
+
+/* Barra de comparación */
+.comparison-bar {
+    width: 100%;
+    height: 30px;
+    background: #e0e0e0;
+    border-radius: 15px;
+    margin: 30px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.comparison-bar .progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--thrid-color), var(--success-color));
+    transition: width 0.5s ease;
+    position: relative;
+}
+
+.comparison-bar .progress::after {
+    content: 'Tu nivel';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* Secciones de análisis */
+.analysis-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.strengths-section,
+.improvements-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.strengths-section h3,
+.improvements-section h3,
+.recommendations-section h3 {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+}
+
+.strengths-section ul,
+.improvements-section ul {
+    list-style: none;
+}
+
+.strengths-section li,
+.improvements-section li {
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.strengths-section li {
+    background: rgba(76, 201, 240, 0.1);
+    border-left: 4px solid var(--success-color);
+}
+
+.improvements-section li {
+    background: rgba(247, 37, 133, 0.1);
+    border-left: 4px solid var(--warning-color);
+}
+
+/* Recomendaciones */
+.recommendations-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.recommendation-item {
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.recommendation-item strong {
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .evaluation-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+    
+    .analysis-sections {
+        grid-template-columns: 1fr;
+    }
+    
+    .averages-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .header {
+        padding: 30px 20px;
+    }
+}
